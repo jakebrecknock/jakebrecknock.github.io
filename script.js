@@ -13,7 +13,7 @@ const PROJECTS = [
     team: "Three Grinnell College computer scientists",
     body: [
       "A mesh VPN with a Rust backend. It uses the WireGuard protocol for network tunneling and SQL for persistent data storage.",
-      "I started it with two other Grinnell CS students, and we're building it as a team. See the <a href='https://jakebrecknock.github.io/sqrl-vpn/' target='_blank' rel='noopener'>SQrL project site</a>.',"
+      "I started it with two other Grinnell CS students, and we're building it as a team. See the <a href='https://jakebrecknock.github.io/sqrl-vpn/' target='_blank' rel='noopener'>SQrL project site</a>.",
     ],
     tags: ["Rust", "WireGuard", "SQL", "Networking"]
   },
