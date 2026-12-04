@@ -12,7 +12,7 @@ const PROJECTS = [
     status: "active",
     team: "Three Grinnell College computer scientists",
     body: [
-      "A mesh VPN with a Rust backend. It uses the WireGuard protocol for network tunneling and SQL for persistent data storage.",
+      "A mesh VPN with a Go backend. It uses the WireGuard protocol for network tunneling and SQL for persistent data storage.",
       "I started it with two other Grinnell CS students, and we're building it as a team. See the <a href='https://jakebrecknock.github.io/sqrl-vpn/' target='_blank' rel='noopener'>SQrL project site</a>.",
     ],
     tags: ["Rust", "WireGuard", "SQL", "Networking"]
@@ -245,7 +245,7 @@ function showProject(i, focus = false) {
       <dt>Team</dt><dd>${esc(p.team)}</dd>
       <dt>Status</dt><dd>${esc(p.status)}</dd>
     </dl>
-    ${p.body.map((t) => `<p>${esc(t)}</p>`).join("")}
+        ${p.body.map((t) => `<p>${t}</p>`).join("")}
     <ul class="pd-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     ${p.link ? `<a class="pd-link" href="${p.link.href}" target="_blank" rel="noopener">${esc(p.link.label)}</a>` : ""}
   `;
