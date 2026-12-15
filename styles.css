@@ -753,7 +753,8 @@ h3 { font-size: 15px; font-weight: 600; margin: 0; }
   .nameplate { font-size: clamp(44px, 23vw, 120px); }
   .sec { padding: 40px 16px 48px; }
   .sec-head { flex-wrap: wrap; }
-  .term-body { height: 300px; font-size: 13px; padding: 12px; }
+  /* let a swipe that reaches the end of the terminal carry on scrolling the page */
+  .term-body { height: 300px; font-size: 13px; padding: 12px; overscroll-behavior-y: auto; }
   .term-input { padding: 8px 12px 12px; font-size: 13px; }
   #termInput { font-size: 16px; } /* 16px stops iOS from zooming on focus */
   .term-tip { display: none; }

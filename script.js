@@ -12,10 +12,28 @@ const PROJECTS = [
     status: "active",
     team: "Three Grinnell College computer scientists",
     body: [
-      "A mesh VPN with a Go backend. It uses the WireGuard protocol for network tunneling and SQL for persistent data storage.",
-      "I started it with two other Grinnell CS students, and we're building it as a team. See the <a href='https://jakebrecknock.github.io/sqrl-vpn/' target='_blank' rel='noopener'>SQrL project site</a>.",
+      "A WireGuard VPN that's simple by default and powerful when you need it, built for CSC-324 at Grinnell. Every privacy protection is on from the start, each city gets a live speed rating (fastest, fast, slow or slowest) instead of raw milliseconds, and port forwarding, split tunneling and DNS filtering wait in an advanced section.",
+      "Alex Cyphers built the Kotlin app, Leo Goldman wrote the Go backend, and I built the SQLite database: 10 tables, 4 views that serve as a read API, and rules enforced in the schema itself, so the database refuses plaintext passwords, a sixth device or a connection to an inactive server.",
+      "WAL mode lets the app keep reading while the server monitor writes live stats, versioned migrations let the schema grow without breaking data, and 35 database tests run on GitHub Actions on every push. There's no table for browsing history at all."
     ],
-    tags: ["Rust", "WireGuard", "SQL", "Networking"]
+    tags: ["Go", "Kotlin", "SQLite", "WireGuard", "GitHub Actions"],
+    link: { href: "https://jakebrecknock.com/sqrl-vpn/", label: "Open the SQrL site" }
+  },
+  {
+    id: "tailor",
+    name: "Resume Tailor",
+    kind: "Side project",
+    when: "Dec 2026 – present",
+    status: "live",
+    team: "Solo",
+    body: [
+      "A web app that keeps a record of what you've actually done, reads any job posting, and returns an honest gap report and the strongest true one-page resume for that job, in Jake's LaTeX template compiled to PDF.",
+      "Claude does the writing, but the honesty rules are enforced in code: titles, employers and dates can't change, skills that aren't on your record are removed, and new tools, numbers or filler words are flagged before you see the result.",
+      "The page talks to a Cloudflare Worker that handles sign-in (Google, GitHub or an email code), the saved record in a D1 database, usage limits, Claude streaming and PDF compiling. Unit tests and 268 end-to-end browser checks, including WCAG 2.1 AA accessibility checks, run on GitHub Actions on every push.",
+      "Grinnell College funded the project, and I'm in talks with Grinnell's Career and Life Services office (CLS) to offer it to every Grinnell student."
+    ],
+    tags: ["JavaScript", "Cloudflare Workers", "D1", "Claude API", "LaTeX", "Playwright"],
+    link: { href: "https://jakebrecknock.com/resume-tailor/", label: "Open Resume Tailor" }
   },
   {
     id: "ace-est",
@@ -320,7 +338,15 @@ function fitName() {
   }
 }
 let fitRaf;
-window.addEventListener("resize", () => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fitName); });
+let fitWidth = window.innerWidth;
+// Phones fire "resize" whenever the address bar slides in or out while scrolling.
+// Only refit the name when the width actually changes, so the hero doesn't reflow mid-scroll.
+window.addEventListener("resize", () => {
+  if (window.innerWidth === fitWidth) return;
+  fitWidth = window.innerWidth;
+  cancelAnimationFrame(fitRaf);
+  fitRaf = requestAnimationFrame(fitName);
+});
 fitName();
 if (document.fonts) document.fonts.ready.then(fitName);
 
@@ -340,13 +366,20 @@ $$(".copy").forEach((b) => b.addEventListener("click", () => {
 /* ---------------- section tracking + keyboard nav ---------------- */
 const railLinks = $$(".rail a");
 const sections = railLinks.map((a) => $(a.getAttribute("href")));
+const railStrip = $(".rail ol");
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
+    const prev = railLinks.find((a) => a.classList.contains("is-active"));
     railLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
     const active = railLinks.find((a) => a.classList.contains("is-active"));
-    if (active && active.scrollIntoView && window.innerWidth <= 820) {
-      active.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // On phones the rail is a sideways strip. Slide only that strip so the active tab
+    // is visible. (scrollIntoView here also scrolled the page and fought the user's swipe.)
+    if (active && active !== prev && window.innerWidth <= 820 && railStrip.scrollWidth > railStrip.clientWidth) {
+      const li = active.parentElement;
+      const left = li.offsetLeft, right = left + li.offsetWidth;
+      if (left < railStrip.scrollLeft) railStrip.scrollTo({ left, behavior: "auto" });
+      else if (right > railStrip.scrollLeft + railStrip.clientWidth) railStrip.scrollTo({ left: right - railStrip.clientWidth, behavior: "auto" });
     }
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
