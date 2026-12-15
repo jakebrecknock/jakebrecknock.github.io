@@ -5,6 +5,22 @@
 
 const PROJECTS = [
   {
+    id: "tailor",
+    name: "Resume Tailor",
+    kind: "Founder",
+    when: "Dec 2026 – present",
+    status: "active",
+    team: "Solo",
+    body: [
+      "A web app that keeps a record of what you've actually done, reads any job posting, and returns an honest gap report and the strongest true one-page resume for that job, in Jake's LaTeX template compiled to PDF.",
+      "Claude does the writing, but the honesty rules are enforced in code: titles, employers and dates can't change, skills that aren't on your record are removed, and new tools, numbers or filler words are flagged before you see the result.",
+      "The page talks to a Cloudflare Worker that handles sign-in (Google, GitHub or an email code), the saved record in a D1 database, usage limits, Claude streaming and PDF compiling. Unit tests and 268 end-to-end browser checks, including WCAG 2.1 AA accessibility checks, run on GitHub Actions on every push.",
+      "Grinnell College funded the project, and I'm in talks with Grinnell's Career and Life Services office (CLS) to offer it to every Grinnell student."
+    ],
+    tags: ["JavaScript", "Cloudflare Workers", "D1", "Claude API", "LaTeX", "Playwright"],
+    link: { href: "https://jakebrecknock.com/resume-tailor/", label: "Open Resume Tailor" }
+  },
+  {
     id: "sqrl",
     name: "SQrL VPN",
     kind: "Founder",
@@ -18,22 +34,6 @@ const PROJECTS = [
     ],
     tags: ["Go", "Kotlin", "SQLite", "WireGuard", "GitHub Actions"],
     link: { href: "https://jakebrecknock.com/sqrl-vpn/", label: "Open the SQrL site" }
-  },
-  {
-    id: "tailor",
-    name: "Resume Tailor",
-    kind: "Founder",
-    when: "Dec 2026 – present",
-    status: "live",
-    team: "Solo",
-    body: [
-      "A web app that keeps a record of what you've actually done, reads any job posting, and returns an honest gap report and the strongest true one-page resume for that job, in Jake's LaTeX template compiled to PDF.",
-      "Claude does the writing, but the honesty rules are enforced in code: titles, employers and dates can't change, skills that aren't on your record are removed, and new tools, numbers or filler words are flagged before you see the result.",
-      "The page talks to a Cloudflare Worker that handles sign-in (Google, GitHub or an email code), the saved record in a D1 database, usage limits, Claude streaming and PDF compiling. Unit tests and 268 end-to-end browser checks, including WCAG 2.1 AA accessibility checks, run on GitHub Actions on every push.",
-      "Grinnell College funded the project, and I'm in talks with Grinnell's Career and Life Services office (CLS) to offer it to every Grinnell student."
-    ],
-    tags: ["JavaScript", "Cloudflare Workers", "D1", "Claude API", "LaTeX", "Playwright"],
-    link: { href: "https://jakebrecknock.com/resume-tailor/", label: "Open Resume Tailor" }
   },
   {
     id: "ace-est",
