@@ -696,7 +696,7 @@ function typeAndRun(cmd) {
   const lines = [
     ["jb-os 2.0, grinnell node", "t-dim"],
     [ok("mounting /home/jake"), ""],
-    [ok("loading resume.pdf (updated Nov 2026)"), ""],
+    [ok("loading resume.pdf (updated Dec 2026)"), ""],
     [ok(`indexing ${PROJECTS.length} projects, ${COURSES.length} courses`), ""],
     ["", ""],
     ["Welcome. This is a working terminal. Click a command to run it:", ""]
