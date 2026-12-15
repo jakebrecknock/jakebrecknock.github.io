@@ -22,7 +22,7 @@ const PROJECTS = [
   {
     id: "tailor",
     name: "Resume Tailor",
-    kind: "Side project",
+    kind: "Founder",
     when: "Dec 2026 – present",
     status: "live",
     team: "Solo",
@@ -84,19 +84,6 @@ const PROJECTS = [
       "We're at about 130 members and aiming for growth and lasting local impact."
     ],
     tags: ["Leadership", "Community", "Project management"]
-  },
-  {
-    id: "stackindex",
-    name: "Stack Index",
-    kind: "Side project",
-    when: "2025",
-    status: "side",
-    team: "Solo",
-    body: [
-      "A site where people upload their coding projects, from weekend experiments to long-running passion projects, and tag them by category so others can check whether a solution already exists before building it again."
-    ],
-    tags: ["Web", "Search", "Tagging"],
-    link: { href: "https://jakebrecknock.github.io/stackindex/", label: "Open Stack Index" }
   }
 ];
 
@@ -166,7 +153,6 @@ const LINKS = {
   linkedin: "https://www.linkedin.com/in/jake-brecknock",
   resume: "resume.pdf",
   letter: "Letter%20of%20Recommendation%20(Jake%20Brecknock).pdf",
-  stackindex: "https://jakebrecknock.github.io/stackindex/",
   email: "mailto:jakebrecknock@icloud.com"
 };
 
@@ -538,7 +524,7 @@ const COMMANDS = {
     args: "<github|linkedin|resume|letter>",
     run(args) {
       const key = (args[0] || "").toLowerCase();
-      if (!LINKS[key]) return print(`Usage: open github | linkedin | resume | letter | stackindex`, "t-err");
+      if (!LINKS[key]) return print(`Usage: open github | linkedin | resume | letter`, "t-err");
       window.open(LINKS[key], key === "email" ? "_self" : "_blank", "noopener");
       print(`Opening ${esc(key)}…`, "t-ok");
     }
